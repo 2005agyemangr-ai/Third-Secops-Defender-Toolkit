@@ -1,0 +1,24 @@
+{
+  "events_parsed": 16,
+  "alert_count": 6,
+  "alerts": [
+    {"rule_id": "DET-003", "name": "Successful login after repeated failures", "severity": "critical",
+     "mitre": ["T1110", "T1078"], "time": "2026-11-27 02:15:21", "group": "198.51.100.23",
+     "evidence_count": 5, "sample": "Nov 27 02:15:21 web01 sshd[2120]: Accepted password for root from 198.51.100.23 port 40011 ssh2"},
+    {"rule_id": "DET-001", "name": "SSH brute-force attempt", "severity": "high",
+     "mitre": ["T1110.001"], "time": "2026-11-27 02:15:18", "group": "198.51.100.23",
+     "evidence_count": 5, "sample": "Failed password for root from 198.51.100.23 port 40009 ssh2"},
+    {"rule_id": "DET-004", "name": "Direct root SSH login", "severity": "high",
+     "mitre": ["T1078"], "time": "2026-11-27 02:15:21", "group": "root", "evidence_count": 1,
+     "sample": "Accepted password for root from 198.51.100.23 port 40011 ssh2"},
+    {"rule_id": "DET-002", "name": "SSH username enumeration", "severity": "medium",
+     "mitre": ["T1087"], "time": "2026-11-27 02:14:07", "group": "203.0.113.50", "evidence_count": 3,
+     "sample": "Invalid user <!channel> visit http://evil.example/pay now from 203.0.113.50 port 51126"},
+    {"rule_id": "DET-005", "name": "New local account created", "severity": "medium",
+     "mitre": ["T1136.001"], "time": "2026-11-27 02:16:40", "group": "support_svc", "evidence_count": 1,
+     "sample": "new user: name=support_svc, UID=1005"},
+    {"rule_id": "DET-006", "name": "Root shell spawned via sudo", "severity": "medium",
+     "mitre": ["T1548.003"], "time": "2026-11-27 02:17:02", "group": "support_svc", "evidence_count": 1,
+     "sample": "support_svc : TTY=pts/0 ; USER=root ; COMMAND=/bin/bash"}
+  ]
+}

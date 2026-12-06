@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+reports/
+.env
+.DS_Store
+.alertd_state.json
+.alertd_demo_state.json
+alerts.jsonl
+demo_alerts.jsonl

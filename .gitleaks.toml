@@ -1,0 +1,13 @@
+# Keep gitleaks' default rules, but ignore deliberately insecure demo/sample material.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Intentionally fake demo data"
+paths = [
+  '''05-devsecops-pipeline/examples/''',
+  '''03-docker-security-checker/samples/''',
+  '''02-alert-dispatcher/samples/''',
+  '''04-prompt-injection-guard/eval/''',
+  '''03-docker-security-checker/tests/'''
+]

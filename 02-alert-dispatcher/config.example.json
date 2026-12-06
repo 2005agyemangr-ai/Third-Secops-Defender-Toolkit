@@ -1,0 +1,15 @@
+{
+  "dedupe_window_seconds": 3600,
+  "max_alerts_per_run": 25,
+  "state_file": ".alertd_state.json",
+  "channels": [
+    { "type": "console", "min_severity": "low" },
+    { "type": "file", "path": "alerts.jsonl", "min_severity": "medium" },
+    { "type": "slack", "webhook_env": "SLACK_WEBHOOK_URL", "min_severity": "high" },
+    { "type": "discord", "webhook_env": "DISCORD_WEBHOOK_URL", "min_severity": "high" },
+    { "type": "webhook", "url_env": "ALERT_WEBHOOK_URL", "min_severity": "high" },
+    { "type": "email", "min_severity": "critical", "host": "smtp.example.com", "port": 587,
+      "from": "alerts@example.com", "to": ["soc@example.com"],
+      "username_env": "SMTP_USER", "password_env": "SMTP_PASS" }
+  ]
+}

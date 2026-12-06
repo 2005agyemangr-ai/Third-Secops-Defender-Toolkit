@@ -1,0 +1,11 @@
+# DELIBERATELY INSECURE demo image
+FROM ubuntu:latest
+ENV DB_PASSWORD=Sup3rS3cret
+ARG API_TOKEN
+ADD https://example.com/app.tar.gz /opt/app/
+ADD config.yml /etc/app/config.yml
+RUN apt-get update && apt-get install -y curl sudo
+RUN curl -sSL https://example.com/install.sh | bash
+RUN chmod -R 777 /opt/app
+EXPOSE 22 8080
+CMD ["/opt/app/run"]
